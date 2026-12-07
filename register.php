@@ -137,66 +137,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </section>
   </main>
 
-  <script>
-    //Έλεγχος εγκυρότητας πριν την αποστολή της φόρμας
-    (function () {
-      const form = document.getElementById("register-form");
-      const usernameInput = document.getElementById("username");
-      const emailInput = document.getElementById("email");
-      const passwordInput = document.getElementById("password");
-      const accessCodeInput = document.getElementById("access_code");
-
-      form.addEventListener("submit", function (event) {
-        const userVal = usernameInput.value.trim();
-        const emailVal = emailInput.value.trim();
-        const passVal = passwordInput.value;
-        const codeVal = accessCodeInput.value.trim();
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const userPattern = /^[a-zA-Z0-9_]{5,20}$/;
-        const allowedCodes = ["MEMB2026", "LIBR2026"];
-
-        if (!userVal) {
-          event.preventDefault();
-          alert("Παρακαλώ συμπληρώστε το username.");
-          usernameInput.focus();
-          return;
-        }
-
-        if (!userPattern.test(userVal)) {
-          event.preventDefault();
-          alert("Το username πρέπει να έχει 5-20 χαρακτήρες (λατινικά, αριθμούς).");
-          usernameInput.focus();
-          return;
-        }
-
-        if (!emailVal || !emailPattern.test(emailVal)) {
-          event.preventDefault();
-          alert("Παρακαλώ συμπληρώστε ένα έγκυρο email.");
-          emailInput.focus();
-          return;
-        }
-
-        if (!passVal || passVal.length < 8) {
-          event.preventDefault();
-          alert("Το password πρέπει να έχει τουλάχιστον 8 χαρακτήρες.");
-          passwordInput.focus();
-          return;
-        }
-
-        if (!codeVal) {
-          event.preventDefault();
-          alert("Παρακαλώ συμπληρώστε τον ειδικό κωδικό εγγραφής.");
-          accessCodeInput.focus();
-          return;
-        }
-
-        if (!allowedCodes.includes(codeVal)) {
-          event.preventDefault();
-          alert("Ο ειδικός κωδικός εγγραφής δεν είναι έγκυρος.");
-          accessCodeInput.focus();
-        }
-      });
-    })();
-  </script>
+  <script src="js/validation.js"></script>
+  
 </body>
 </html>

@@ -85,31 +85,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </section>
   </main>
 
-  <script>
-    (function () {
-      const form = document.getElementById("login-form");
-      const emailInput = document.getElementById("email");
-      const passwordInput = document.getElementById("password");
-
-      form.addEventListener("submit", function (event) {
-        const emailVal = emailInput.value.trim();
-        const passVal = passwordInput.value;
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailVal || !emailPattern.test(emailVal)) {
-          event.preventDefault();
-          alert("Παρακαλώ συμπληρώστε ένα έγκυρο email.");
-          emailInput.focus();
-          return;
-        }
-
-        if (!passVal) {
-          event.preventDefault();
-          alert("Παρακαλώ συμπληρώστε το password.");
-          passwordInput.focus();
-        }
-      });
-    })();
-  </script>
+  <script src="js/validation.js"></script>
 </body>
 </html>

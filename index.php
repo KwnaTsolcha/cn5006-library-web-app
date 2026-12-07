@@ -43,7 +43,7 @@ $username     =$_SESSION["username"] ?? "";
   <section class="hero">
     <div class="hero-grid">
       <figure class="hero-photo-left">
-        <img src="images/books.jpg" alt="Βιβλίο που ακουμπά πάνω σε στοίβα βιβλίων">
+        <img src="pictures/books.jpg" alt="Βιβλίο που ακουμπά πάνω σε στοίβα βιβλίων">
         <figcaption class="source">
           Source:
           <a href="https://unsplash.com/photos/an-open-book-sitting-on-top-of-a-stack-of-books-xT6j94kM_lE" target="_blank" rel="noopener noreferrer">Unsplash</a>
@@ -121,7 +121,7 @@ $username     =$_SESSION["username"] ?? "";
   <main class="container">
     <section class="library-showcase" aria-label="Χώροι Βιβλιοθήκης">
       <figure class="library-showcase-figure">
-        <img src="images/library2.jpg" alt="Βιβλιοθήκη με ξύλινα ράφια και πλούσια συλλογή βιβλίων">
+        <img src="pictures/library2.jpg" alt="Βιβλιοθήκη με ξύλινα ράφια και πλούσια συλλογή βιβλίων">
         <figcaption class="source">
           Source:
           <a href="https://unsplash.com/photos/shallow-focus-photography-of-bookshelfs-ggeZ9oyI-PE" target="_blank" rel="noopener noreferrer">Unsplash</a>
@@ -177,23 +177,6 @@ $username     =$_SESSION["username"] ?? "";
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     crossorigin=""
   ></script>
-  <script>
-    // Συντεταγμένες Δημοτικής Βιβλιοθήκης Ελευσίνας
-    const lat = 38.03971;
-    const lng = 23.53981;
-
-    // Δημιουργία χάρτη με κέντρο τη βιβλιοθήκη
-    const map = L.map("library-map").setView([lat, lng], 15);
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap contributors"
-    }).addTo(map);
-
-    // Τοποθέτηση δείκτη με αναδυομενο παράθυρο διεύθυνσης
-    L.marker([lat, lng])
-      .addTo(map)
-      .bindPopup("<strong>Δημοτική Βιβλιοθήκη Ελευσίνας</strong><br>Παγκάλου &amp; Κίμωνος 11")
-      .openPopup();
-  </script>
+  <script src="js/map.js"></script>
 </body>
 </html>
