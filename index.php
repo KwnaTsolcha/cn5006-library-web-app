@@ -43,7 +43,7 @@ $username     =$_SESSION["username"] ?? "";
   <section class="hero">
     <div class="hero-grid">
       <figure class="hero-photo-left">
-        <img src="pictures/books.jpg" alt="Βιβλίο που ακουμπά πάνω σε στοίβα βιβλίων">
+        <img src="images/books.jpg" alt="Βιβλίο που ακουμπά πάνω σε στοίβα βιβλίων">
         <figcaption class="source">
           Source:
           <a href="https://unsplash.com/photos/an-open-book-sitting-on-top-of-a-stack-of-books-xT6j94kM_lE" target="_blank" rel="noopener noreferrer">Unsplash</a>
@@ -121,7 +121,7 @@ $username     =$_SESSION["username"] ?? "";
   <main class="container">
     <section class="library-showcase" aria-label="Χώροι Βιβλιοθήκης">
       <figure class="library-showcase-figure">
-        <img src="pictures/library2.jpg" alt="Βιβλιοθήκη με ξύλινα ράφια και πλούσια συλλογή βιβλίων">
+        <img src="images/library2.jpg" alt="Βιβλιοθήκη με ξύλινα ράφια και πλούσια συλλογή βιβλίων">
         <figcaption class="source">
           Source:
           <a href="https://unsplash.com/photos/shallow-focus-photography-of-bookshelfs-ggeZ9oyI-PE" target="_blank" rel="noopener noreferrer">Unsplash</a>
