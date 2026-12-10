@@ -9,6 +9,17 @@ if (!isset($_SESSION["user_id"])) {
 
 if ((int)($_SESSION["role_id"] ?? 0) !== 2) {
     http_response_code(403);
+	
+	$error = '';
+    $success = '';
+
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verifyCsrfToken($_POST['token'] ?? null)) {
+        $error = 'Μη έγκυρο αίτημα. Παρακαλώ ανανεώστε τη σελίδα.';
+    } else {
+        
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="el">
@@ -93,7 +104,7 @@ $reservations = [];
                 <tr>
                   <td><?= htmlspecialchars((string)$res["username"], ENT_QUOTES, 'UTF-8') ?></td>
                   <td><?= htmlspecialchars((string)$res["title"], ENT_QUOTES, 'UTF-8') ?></td>
-                  <td><?= htmlspecialchars((string)$res["reserved_at"], ENT_QUOTES, 'UTF-8') ?></td>
+                  <td><?= htmlspecialchars((string)$res["reservation_date"], ENT_QUOTES, 'UTF-8') ?></td>
                   <td><?= htmlspecialchars((string)$res["status"], ENT_QUOTES, 'UTF-8') ?></td>
                 </tr>
               <?php endforeach; ?>
