@@ -4,11 +4,12 @@ requireRole(2);
 
 if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
-    exit;
+   exit;
 }
 
 if ((int)($_SESSION["role_id"] ?? 0) !== 2) {
     http_response_code(403);
+	
 ?>
 <!DOCTYPE html>
 <html lang="el">
@@ -38,8 +39,20 @@ if ((int)($_SESSION["role_id"] ?? 0) !== 2) {
     exit;
 }
 
-$username = htmlspecialchars((string)($_SESSION["username"] ?? "Χρήστης"), ENT_QUOTES, 'UTF-8');
+    $error = '';
+    $success = '';
+	$username = htmlspecialchars((string)($_SESSION["username"] ?? "Χρήστης"), ENT_QUOTES, 'UTF-8');
+
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verifyCsrfToken($_POST['token'] ?? null)) {
+        $error = 'Μη έγκυρο αίτημα. Παρακαλώ ανανεώστε τη σελίδα.';
+    } else {
+        
+    }
+	
+}	
 ?>
+
 <!DOCTYPE html>
 <html lang="el">
 <head>
